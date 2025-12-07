@@ -23,10 +23,20 @@ body {
     color: var(--text-color);
     line-height: 1.6;
     overflow-x: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
     background: linear-gradient(rgba(15, 15, 17, 0.85), rgba(15, 15, 17, 0.85)), url('assets/bg.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
 }
 
 a {
@@ -481,5 +491,11 @@ footer .copyright {
         width: 100%;
         max-width: 300px;
         margin: 0 auto;
+    }
+
+    /* Disable scroll reveal on mobile to ensure visibility */
+    .reveal {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
